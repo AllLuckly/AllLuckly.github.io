@@ -5,7 +5,7 @@ title: 'iCouldPlay: Video Player for iPhone and iPad'
 description: Learn about iCouldPlay local videos, SMB, WebDAV, FTP, media servers, subtitles and playback engines through
   practical tutorials.
 permalink: /en/apps/icouldplay/
-modified: 2026-11-21
+modified: 2026-11-29
 lang: en
 source_url: /apps/icouldplay/
 ---
@@ -37,5 +37,7 @@ Use the same video to compare local and remote playback. If only the remote path
 The [learning path]({{ '/en/guides/icouldplay/' | relative_url }}) runs from importing and library setup to subtitles and compatibility checks. You can also choose the article that matches your current problem.
 
 ## Version and sources
+
+On 29 November 2026, Apple’s China lookup listed **1.1.3**. Its release notes describe playback-cache improvements and iPhone Duo adaptation. Actual playback and device behavior depend on the installed version and environment; no physical-device test is claimed.
 
 Checked on 14 November 2026: the China App Store listed **1.1.1**, requiring iOS or iPadOS 15.0 or later. This introduction uses the [iCouldPlay App Store page](https://apps.apple.com/cn/app/id6755653178), [Apple’s lookup API](https://itunes.apple.com/lookup?id=6755653178&country=cn) and feature entry points. Check your own files and servers on your device to confirm their behaviour.

@@ -1,0 +1,47 @@
+---
+layout: guide
+author: Bison
+app_id: draw_illustration
+date: '2026-12-02 00:00:00 +08:00'
+modified: '2026-12-02 00:00:00 +08:00'
+series_order: 325
+reading_time: 10
+title: 'Draw three station-distance circles in VectorPaint: use a third station to distinguish epicentre candidates'
+description: Draw three fictional station-distance circles on a plane, compare two candidates and check the third distance.
+permalink: /en/guides/vectorpaint-earthquake-epicenter-three-station-circles/
+category: Tutorials
+level: Intermediate
+topic: Epicentre candidates and station-distance circles
+lang: en
+source_path: _posts/2026-12-02-vectorpaint-earthquake-epicenter-three-station-circles.md
+source_url: /guides/vectorpaint-earthquake-epicenter-three-station-circles/
+translation_method: editorial
+translation_source_sha256: fe0874b3c476e812f5848da01490cd2439a41363232b553da79a01115986fe99
+translation_date: '2026-12-02T09:00:00+08:00'
+---
+{% raw %}
+<p>Draw an idealised diagram of three station-distance circles to practise organising centres, radii, intersections and a legend. The US Geological Survey uses multiple stations and distance circles to explain epicentre location. Our coordinates, distances, flat scale and common intersection are invented; this is not a real earthquake location, warning or risk assessment.</p>
+<h2 id="assumptions">Separate epicentre, stations and assumptions</h2>
+<p>USGS defines the epicentre as the surface location directly above where an earthquake begins underground. Here all three stations and candidate epicentres lie on a fictional plane. Assume each station's horizontal distance to the epicentre is already known without error; do not calculate it from P- and S-wave records or infer focal depth. Real location also needs information such as velocity models, Earth structure and observation uncertainty.</p>
+<p>Prepare a small table with station name, coordinates and supplied radius. Every distance here is measured on the plane from a circle centre to a candidate, not along a three-dimensional path from a subsurface focus to a station. State that distinction in the caption; the map circles are not underground three-dimensional wavefronts.</p>
+<h2 id="coordinates">List checkable coordinates</h2>
+<p>Let A = (0,0), B = (6,0) and C = (3,8), all in fictional length units. The radii for A and B are each 5, and for C 4. Before marking an answer, check A and B are 6 units apart horizontally and C is 8 units above their midpoint. These values are practice choices, not real latitude, longitude or kilometres. State that both axes use the same length unit to prevent geographic-coordinate confusion. Give the stations distinct shapes and letters so each radius remains identifiable even without colour.</p>
+<p>The two equal-radius circles meet on the perpendicular bisector of A–B. Its x-coordinate is 3, and 3² + 4² = 5² verifies candidates (3,4) and (3,−4). Both satisfy the A and B distances; two stations alone do not justify choosing one as the unique answer.</p>
+<h2 id="canvas">Create canvas and uniform scale</h2>
+<p>Create a VectorPaint canvas, for example 1800 × 1500 pixels, and save an editable original. Reserve the left for a grid and circles, and the right for a data table and checks. Keep the grid, stations, circles, candidates and text as separately adjustable objects or layers. Use visible shapes, lines and text manually; do not expect the app to calculate intersections.</p>
+<p>To leave the circles inside the frame, cover −5 to 11 horizontally and −5 to 12 vertically. Use 60 pixels per length unit on both axes, giving a plot about 960 × 1020 pixels. Draw the origin, positive directions and some ticks, and check that both scales match. Changing scale in only one direction turns a data circle into an ellipse and invalidates the distance comparison.</p>
+<p>Locate the origin within the plot, then count six squares right to B and three right and eight up to C. “Up” here is positive mathematical y. If the app's coordinate panel starts at the screen's top-left with y increasing downward, convert directions first instead of mixing the two coordinate systems.</p>
+<h2 id="two">Place stations and draw the first two circles</h2>
+<p>Place distinct station marks at (0,0), (6,0) and (3,8), labelling A, B and C with coordinates. Draw an unfilled circle of radius 5 about A, then an equal one about B; at 60 pixels per unit each has a 600-pixel diameter. Align each circle's centre to the station, not the top-left corner of its bounding box.</p>
+<p>Show only the A and B circles first and name their upper and lower intersections P and Q. If positioning via bounding boxes, verify equal width and height and the station at the geometric centre. After moving or exporting, check both candidate points remain on both circumferences. The shared points are intersections of the outlines, not the entire area where filled disks overlap.</p>
+<h2 id="third">Test candidates with the third circle</h2>
+<p>Draw an unfilled circle centred on C with radius 4 units, or diameter 480 pixels. Check that it passes through upper candidate P = (3,4), not lower candidate Q = (3,−4). C is 4 units from P but 12 from Q, so only P satisfies all three supplied distances. Mark P “common intersection in this ideal example” and retain Q as “fails C.”</p>
+<p>Use different line styles or weights for the three circles and identify A, B and C in a text legend. Do not depend on colour alone where outlines overlap. C's position and radius are given exercise conditions, not a claim that a real third station can always reject a candidate as an exact error-free point.</p>
+<p>Temporarily hide C's circle and add a vertical guide joining P, Q and the midpoint of A–B. Restore C and check that only the upper candidate lies on its outline. The guide checks the drawing; it is not a real observation or an automatic location algorithm. Hide it in the final artwork if it crowds the labels.</p>
+<h2 id="verify">Check arithmetic and real-world limits</h2>
+<p>Substitute P: its distance from A is √(3² + 4²) = 5, from B is √((3−6)² + 4²) = 5, and from C is |4−8| = 4. Q is |−4−8| = 12 from C. If Q looks as though it lies on C's circle, recheck C's location, radius and the vertical direction rather than changing the values.</p>
+<p>USGS uses the three-circle illustration for teaching. Real observations have error and estimated circles may not meet exactly; location methods also use models of wave speed and depth. This diagram does not establish that exactly three stations are always sufficient or predict future earthquakes. Line width, coordinates and scale are drawing choices.</p>
+<h2 id="export">Save, export and references</h2>
+<p>Keep the editable original and export a separate image or vector file using options in the installed version. Reopen it and inspect all three circle boundaries, negative ticks, P/Q, radii and the “fictional plane schematic” note. If the negative axis or the top of C's circle is clipped, add canvas margin without altering the circles' width and height. No real earthquake analysis or physical-device app test is claimed.</p>
+<p>Continue with <a href="/en/guides/vectorpaint-basic-shapes/">basic shapes</a> and <a href="/en/guides/vectorpaint-decision-flowchart/">decision flowcharts</a>. Methods: <a href="https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes">USGS: earthquake science and station-distance circles</a> and <a href="https://www.usgs.gov/faqs/how-do-seismologists-locate-earthquake">USGS: how seismologists locate earthquakes</a> and <a href="https://www.usgs.gov/media/images/triangulation-locate-earthquake">USGS: station-circle illustration</a>. App information: <a href="https://itunes.apple.com/lookup?id=1587272880&amp;country=cn">Apple lookup</a>.</p>
+{% endraw %}

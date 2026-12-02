@@ -5,7 +5,7 @@ title: 'Book Isle: Ebook Reader for iPhone and iPad'
 description: Learn about Book Isle local imports, WebDAV, SMB, OPDS, Calibre, notes and reading-data sync through a tutorial
   learning path.
 permalink: /en/apps/nasbook/
-modified: 2026-11-21
+modified: 2026-11-26
 lang: en
 source_url: /apps/nasbook/
 ---
@@ -44,6 +44,8 @@ The [Book Isle tutorials]({{ '/en/guides/nasbook/' | relative_url }}) cover a fi
 Book Isle centres on ebooks and reading records. For a collection mainly made of comics, also see [ManYue]({{ '/en/apps/manyue/' | relative_url }}) and choose according to your file types and library source.
 
 ## Version and sources
+
+On 26 November 2026 Apple’s China lookup listed **1.1.6**. Its release notes describe improved cross-device reading and audiobook progress sync; synced NAS books can retrieve their original files, with manual connection and path selection when the source cannot be determined. They also describe fixes for some EPUB SVG illustrations and CSS backgrounds, and responsiveness improvements for startup, import and full-text indexing. Actual behavior depends on the installed version and environment; no device or private-server testing is claimed.
 
 On 21 November 2026, fresh Apple lookups for China, Finland and the US listed **1.1.5**, requiring iOS/iPadOS 15.6; one unparameterized lookup still returned 1.1.4. The 1.1.5 notes describe Reading and Note Review Home Screen widgets, local and public addresses for one NAS library, and merging progress from existing connections. Actual controls, connection conditions and widget behavior depend on the installed version; this is not a physical-device test.
 
