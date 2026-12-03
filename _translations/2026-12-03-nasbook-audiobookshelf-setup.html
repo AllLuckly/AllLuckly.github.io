@@ -1,0 +1,64 @@
+---
+layout: guide
+author: Bison
+app_id: nas_book
+date: '2026-12-03 00:00:00 +08:00'
+modified: '2026-12-03 00:00:00 +08:00'
+series_order: 291
+reading_time: 10
+title: 'Connect Audiobookshelf in Book Isle: preview a library and check its chapters'
+description: Connect your Audiobookshelf library, preview titles and chapters, and check playback resumption.
+permalink: /en/guides/nasbook-audiobookshelf-setup/
+category: Tutorials
+level: Intermediate
+topic: Connecting an Audiobookshelf library
+lang: en
+source_path: _posts/2026-12-03-nasbook-audiobookshelf-setup.md
+source_url: /guides/nasbook-audiobookshelf-setup/
+translation_method: editorial
+translation_source_sha256: db052891737323d51b81f52a26d7b55c67da762adadb174b6c18e3d14a19d57f
+translation_date: '2026-12-03T09:00:00+08:00'
+---
+{% raw %}
+<p>Book Isle 1.1.7&#8217;s public release notes introduce remote audiobook libraries. Book Collector Pro members can connect Audiobookshelf. Use a server you are authorised to access and one of your own test books to check connection, preview and chapters. You still manage the original files on the server; seeing a title in Book Isle does not mean the whole book has been downloaded.</p>
+
+<p>The interface names here are informed by development source from the same period. The App Store build has not been tested on a device for this guide; follow the installed app if its labels or placement differ. First update to a version that supports the feature. Do not confuse the ordinary ebook WebDAV sync settings with the Audiobookshelf sign-in.</p>
+
+<h2 id="prepare-the-server-and-a-sample">Prepare the server and a sample</h2>
+
+<p>Create an audiobook library on your Audiobookshelf server and check that the account can see at least one audiobook and its chapters. Open the server address in a browser on the same phone, sign in and check the title, author and chapter order. Reaching the sign-in page alone does not prove that Book Isle can log in or play, so check in the app afterwards.</p>
+
+<p>Record the actual server address, port and reverse-proxy path, for example <code>https://books.example.org</code> as a format example only; do not copy it as your address. Use an address the phone can reach. <code>localhost</code> on the server computer means that computer; on the phone it means the phone. If the service is available only on your home network, connect the phone to that network first. For internet access use a trusted HTTPS configuration, and do not expose passwords in articles, screenshots or shared links.</p>
+
+<h2 id="find-the-audiobook-library">Find the audiobook library</h2>
+
+<p>Check that your Book Collector Pro entitlement is available. The app entitlement and the server account are separate requirements. Open Book Isle, find Library Services in Library, then open Audiobook Library. In the development source this page has an Add Audiobook Library button; selecting <strong>Audiobookshelf</strong> opens fields for server address, username and password.</p>
+
+<p>Enter the actual address and the dedicated server account, check domain, port, path and case, and connect. Do not use the NAS administration page, a Jellyfin address or a file-share path as the Audiobookshelf service address. If the connection fails, check the same address and account in the browser, then check the phone&#8217;s network, whether the server is asleep and the certificate configuration. Avoid repeatedly creating identical sources.</p>
+
+<h2 id="select-a-library-and-inspect-the-preview">Select a library and inspect the preview</h2>
+
+<p>If the app presents available libraries after connection, select the audiobook library prepared earlier. The Book Isle source shows a scan followed by an Audiobook Library Preview, with the recognised count, titles and chapter counts, and an Add button. Compare it with the server sample: is this the intended library, is the test book present, and is its chapter count broadly consistent with the structure on the server?</p>
+
+<p>Add it only after confirming the source. If the preview is empty, check that this server account can access the library, the server has finished scanning and the sample is actually in the selected library. Audio files existing in a server folder do not mean the server has recognised them as a book. Resolve recognition on the server before retrying in Book Isle. Do not delete originals because the result is empty, and do not assume that previewing downloads every audio file.</p>
+
+<h2 id="distinguish-the-library-connection-from-one-book">Distinguish the library connection from one book</h2>
+
+<p>Record three things for this test: the connection name or server, the test book shown in the preview, and the playback result after adding it. If the service address changes later, first check whether the current connection still points to the same server before deciding whether to create a new source. Two servers may contain books with the same title but different chapters or editions; a matching title does not establish that their progress and downloads are interchangeable.</p>
+
+<p>If another person at home has a different account, have them check their own visibility rather than sharing administrator credentials. Server permissions, network access and Book Isle Pro entitlement must each be satisfied. A saved connection may temporarily stop working when any of these conditions changes. Record the precise message and steps when troubleshooting instead of attributing every failure to the app version.</p>
+
+<h2 id="check-playback-and-resume">Check playback and resume</h2>
+
+<p>After adding, return to the audiobook list, open the sample and play a short passage online. Check the output device and system volume, then use the player&#8217;s chapter control to switch to another chapter and listen for a few seconds. Compare the order with the server and make sure this is not another edition with the same title. If names or durations differ, inspect the server metadata first rather than changing the source files immediately.</p>
+
+<p>Pause, exit and reopen the same book to see whether it returns to your recent position. Book Isle 1.1.7&#8217;s notes say it supports resuming, but saving and synchronising a position can depend on network, exit timing or version. Record the chapter and approximate time during the test rather than relying only on a progress bar beneath the cover. Verify progress on the original device before changing devices and retain the server copy.</p>
+
+<h2 id="offline-access-and-troubleshooting">Offline access and troubleshooting</h2>
+
+<p>If the server permits downloads, try downloading the entire book using the controls actually available, wait for completion, then temporarily disconnect the network and test playback. Do not assume it is offline before completion. If playback still fails after restoring the connection, check server account permissions, the app&#8217;s Pro entitlement, free device storage and the particular audio separately. Reproduce with the same small sample rather than changing every setting at once. One book being unavailable for download does not imply identical permissions for every source.</p>
+
+<p>Before removing a source, check for downloads you still need on the device. In the current development source, the removal confirmation says it also removes the library&#8217;s downloads from that device; follow the app&#8217;s actual prompt. Do not interpret removing a source from the app as deleting the original server books, and do not clear server content before verifying the effect.</p>
+
+<p>Continue with <a href="/en/guides/nasbook-audiobook-reading/">audiobook reading</a> and <a href="/en/guides/nasbook-webdav-library/">a WebDAV library</a>. Sources: <a href="https://apps.apple.com/cn/app/id6766198898">Book Isle on the App Store</a>, <a href="https://www.audiobookshelf.org/docs/">Audiobookshelf documentation</a>. Book Isle interface details were inferred from local development source; equivalence to the distributed binary was not verified.</p>
+{% endraw %}

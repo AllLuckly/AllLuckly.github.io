@@ -5,7 +5,7 @@ author: Bison
 title: '调调: Personal Music Player for iPhone and iPad'
 description: Organise and play your own music with 调调, including file imports, Wi-Fi transfers, offline listening, lyrics, queues and compatible personal music servers.
 permalink: /en/apps/diaodiao/
-modified: 2026-11-30
+modified: 2026-12-03
 lang: en
 source_url: /apps/diaodiao/
 ---
@@ -47,6 +47,8 @@ The public description lists **MP3, M4A, AAC, WAV, AIFF, CAF and FLAC**, with a 
 The public release notes for 1.0.1 add multiple music themes and Home Screen widgets. Preserve your current appearance before selecting an available theme, then inspect the content of any widget you add. Follow the actual themes, widget types and interactions offered on your device. If an older installation lacks an entry, check again after updating.
 
 ## Version and sources
+
+On 3 December 2026, Apple’s Russia lookup listed **1.0.7**. Release notes describe browsing and playing music from SMB shares and DLNA/UPnP media servers, OpenList folder templates for cloud drives, SFTP and S3-compatible storage, and internet radio added by stream URL or JSON text, file or URL. They also describe improved resumption after network changes and audio interruptions. Availability depends on the installed version, server and network; no device or server test is claimed.
 
 On 30 November 2026, Apple’s China and Russia lookups listed **1.0.6**. Release notes describe standalone Apple Watch listening with downloaded tracks sent from iPhone or streaming from supported music servers; fully played online tracks may be cached, with cache limits and cellular-data options. They also describe faster WebDAV folder playback startup on iPhone and CarPlay. Availability depends on devices, servers and connectivity; no watch, vehicle or server test is claimed.
 
