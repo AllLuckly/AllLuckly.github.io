@@ -1,0 +1,62 @@
+---
+layout: guide
+author: Bison
+app_id: nas_book
+date: '2026-12-04 00:00:00 +08:00'
+modified: '2026-12-04 00:00:00 +08:00'
+series_order: 293
+reading_time: 10
+title: 'Refresh a remote audiobook library in Book Isle: check the server first'
+description: Add a test book to a connected audiobook source and check refresh, playback and resume.
+permalink: /en/guides/nasbook-refresh-remote-audiobook/
+category: Tutorials
+level: Intermediate
+topic: Refresh a remote audiobook library
+lang: en
+source_path: _posts/2026-12-04-nasbook-refresh-remote-audiobook.md
+source_url: /guides/nasbook-refresh-remote-audiobook/
+translation_method: editorial
+translation_source_sha256: 29e773209d2326e726f21ea2b9cd45f002ac2135d87ab3f4cea9366fb00ee260
+translation_date: '2026-12-04T09:00:00+08:00'
+---
+{% raw %}
+<p>After adding a test book you are authorised to use to an existing remote audiobook library, first confirm the server recognises it, then check whether Book Isle displays it. The public notes for Book Isle 1.1.7 list WebDAV folders, Audiobookshelf and Jellyfin remote audiobook libraries; the feature requires Book Collector Pro. This exercise uses one source already connected. It does not reimport an entire library or equate a completed server scan with a download to the phone.</p>
+
+<p>The refresh controls and behaviour described here are informed by development source from the same period. Equivalence to the App Store binary has not been verified, and this guide has not been tested on a device or private server. Labels and permissions may vary. If the installed app has no such control, follow its actual interface and do not remove a source merely to imitate refresh.</p>
+
+<h2 id="establish-a-baseline">Establish a baseline</h2>
+
+<p>Prepare a remote source that already connects successfully and an independently stored backup of the server originals. Choose an existing book visible in Book Isle and record its title, chapter count and an identifiable point in its audio without including private information. Leave the list and return, checking that the old book still opens. If the existing connection is broken, investigate the network, server sign-in and membership before adding files; otherwise you cannot distinguish old and new problems.</p>
+
+<p>Choose a different, small test audiobook on the server that you have permission to use, and confirm it plays. Give it a title distinct from existing books so you can identify it; there is no need to record account credentials or the household server address. Write down two expected results separately: the old book remains visible and the new book appears. A larger list alone does not prove the intended book was added.</p>
+
+<h2 id="add-one-book-at-the-source">Add one book at the source</h2>
+
+<p>Use your server or folder’s own management process to place the test book where the source account may read it, retaining the original backup. With Audiobookshelf or Jellyfin, wait for the service to scan and recognise it according to its configuration. With WebDAV, first confirm that the app account can read the target directory and files. Recognition and ordering rules differ; this exercise does not promise that all folder structures become identical chapter lists.</p>
+
+<p>In the server’s own administration interface or a trusted client, check the test title and whether it is accessible. If the server has not recognised the book, refreshing Book Isle cannot establish that the server content is ready. Investigate server scanning, account visibility and the file’s location first. Do not move or delete the sole copies of other books after one empty scan.</p>
+
+<h2 id="select-the-connected-source">Select the connected source</h2>
+
+<p>Open Book Isle and find the audiobook library under library services in the installed version. Check that the source is the same server, account and library you changed: a matching folder name or title is not proof of the same location. Do not confuse the WebDAV directory used for ordinary ebook reading-data sync with a remote audiobook directory; even when both use the same protocol, their paths may differ.</p>
+
+<p>Contemporary development source shows a source menu with a global Refresh and a Refresh for an individual source. If your installed version offers the latter, select the changed source first to avoid checking several servers at once. If it offers only a global refresh, note which sources are involved. Keep the network available and wait for the operation to end; do not repeatedly tap or declare success before a result appears.</p>
+
+<h2 id="compare-the-new-and-old-books">Compare the new and old books</h2>
+
+<p>After refreshing, find the test book in the Book Isle list and check title, author and any displayed chapter count. For duplicate titles, use the author and server location to distinguish the intended edition. Open the new book and play a short passage to confirm the expected audio, then return to the list and check that the old book remains visible. Successful playback proves audio was accessed this time; it does not prove the whole book is downloaded.</p>
+
+<p>To check chapters, listen briefly at two recognisably different points and compare their order with the server’s display. Chapter names, counts and divisions depend on the source files and server data. If the order is wrong, inspect server recognition and metadata first, without overwriting or deleting the original audio. Record separate states such as “visible on server”, “visible in Book Isle” and “chapters still to check”.</p>
+
+<h2 id="troubleshoot-a-missing-book">Troubleshoot a missing book</h2>
+
+<p>First check that you selected the changed source, cleared any search filter and used a server account allowed to see the target. If the server itself cannot see the book, return to its scan and directory permissions. If the server can see it but Book Isle cannot, check the network, app entitlement and operation result; note the exact error and step, then retry using the installed interface. When a server responds slowly, wait for one operation to finish so repeated attempts do not obscure the result.</p>
+
+<p>A missing result does not by itself mean a damaged file; do not clear the local database as the first test. The development source warns that removing a source also removes that library’s downloads on the current device, though the installed app’s prompt governs actual behaviour. Before changing or removing a source, check whether its downloads and original backups are still needed so an offline copy is not lost.</p>
+
+<h2 id="separate-refresh-resume-and-offline-checks">Separate refresh, resume and offline checks</h2>
+
+<p>Refreshing a list, online playback, saving a resume position and downloading a whole book are different outcomes. Pause the new book and reopen it, recording chapter and approximate time to observe whether it resumes. After reconnecting or retrying, do not infer the real playback position from a cover progress indicator alone. If the server permits downloads, separately wait for the whole-book download using available controls, then temporarily disconnect and test. If you have not done that, record “offline unverified”.</p>
+
+<p>Restore your usual network afterwards and keep the server originals and backup. Continue with <a href="/en/guides/nasbook-audiobookshelf-setup/">connecting Audiobookshelf</a> and <a href="/en/guides/nasbook-audiobook-reading/">audiobook reading</a>. Sources: <a href="https://itunes.apple.com/lookup?id=6766198898&amp;country=cn">Apple lookup for Book Isle</a>, <a href="https://www.audiobookshelf.org/docs/">Audiobookshelf library documentation</a> and <a href="https://jellyfin.org/docs/general/server/libraries/">Jellyfin libraries</a>. App interface details are inferred from contemporary development source; no distributed-build device test is claimed.</p>
+{% endraw %}

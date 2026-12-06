@@ -1,0 +1,64 @@
+---
+layout: guide
+author: Bison
+app_id: nas_book
+date: '2026-12-03 00:00:00 +08:00'
+modified: '2026-12-03 00:00:00 +08:00'
+series_order: 292
+reading_time: 10
+title: 'Use a WebDAV folder as an audiobook library in Book Isle: choose a folder and check chapter order'
+description: Choose a WebDAV audiobook folder, inspect its scan, and check chapter order and playback.
+permalink: /en/guides/nasbook-webdav-audiobook-folder/
+category: Tutorials
+level: Intermediate
+topic: WebDAV audiobook folder
+lang: en
+source_path: _posts/2026-12-03-nasbook-webdav-audiobook-folder.md
+source_url: /guides/nasbook-webdav-audiobook-folder/
+translation_method: editorial
+translation_source_sha256: 9b638f26788573359ca2521e09dec666d543bf32348263036868c37af952de08
+translation_date: '2026-12-03T09:00:00+08:00'
+---
+{% raw %}
+<p>Book Isle 1.1.7 introduces remote audiobook libraries, including WebDAV folders for Book Collector Pro members. With two audio samples you control, choose a specific folder, check its preview and chapter order, then test playback. This uses audio in a folder: it is a different source from signing in to an Audiobookshelf media server, and is not the WebDAV setting for syncing ebook reading progress.</p>
+
+<p>Button names and folder-organisation clues here come from development source from the same period and have not been verified on a device running the App Store build. Follow the installed app if its prompts or placement differ. Public release notes confirm WebDAV audiobook libraries, online chapter playback and resume, plus whole-book downloads when the server permits them.</p>
+
+<h2 id="prepare-a-small-folder-you-can-restore">Prepare a small folder you can restore</h2>
+
+<p>Create a test folder on your WebDAV service, with a subfolder for one book containing two short audio files you are authorised to use, for example <code>01-开场.mp3</code> and <code>02-第二段.mp3</code>. Keep separate backups of the originals, confirm each file plays on the server or in another player and note the sound at the beginning of each so you can later verify the order. Paths and filenames here are examples; do not move your real collection or rename it in bulk.</p>
+
+<p>The development source lists MP3 among recognised audio extensions and sorts by filename in natural order, but does not establish that every audio encoding, nested folder or released version behaves identically. Two simple samples are easier to troubleshoot than selecting an entire NAS first. If the app should not see other material, restrict the test account&#8217;s directory permissions rather than relying on a folder name.</p>
+
+<h2 id="check-service-address-and-permissions">Check service address and permissions</h2>
+
+<p>Prepare the WebDAV address, account and password on a network reachable by your phone; use your actual address, port and server path. <code>localhost</code> on a computer means the computer, whereas on the phone it means the phone. If the service is local-only, connect the phone to that network. For internet access check trusted HTTPS and server access controls.</p>
+
+<p>First use another configured WebDAV client to list the test folder and verify that the account can read both samples. This establishes that the service and credentials work in that client, not that Book Isle must work. The account need not have delete permission; do not grant broader access than needed for playback. Do not put passwords in shared screenshots or service URLs.</p>
+
+<h2 id="select-the-webdav-connection-and-folder">Select the WebDAV connection and folder</h2>
+
+<p>Check your Book Collector Pro entitlement in Book Isle. According to development source, open Audiobook Library from Library Services in Library, tap add and select WebDAV. You can choose an existing WebDAV connection or add a new one. Use the actual app controls and server configuration to fill in connection details.</p>
+
+<p>Once connected, navigate to your test folder. The source shows a Select This Folder control on the folder picker; the ordinary WebDAV browser also offers Set as Audiobook Library. The two entry paths may look different. Check that the current path covers the test area containing the book subfolder, rather than accidentally selecting the server root, then choose the folder as prompted. If the selection is too broad, cancel and go back rather than deleting other books to reduce the results.</p>
+
+<h2 id="check-the-scan-preview-before-treating-the-import-as-successful">Check the scan preview before treating the import as successful</h2>
+
+<p>After scanning, the source shows an Audiobook Library Preview with recognised titles and chapter counts. Check the sample book and its two audio segments before tapping Add. A preview count proves neither that all files are downloaded to the device nor that the audio encoding will play. If the book is absent, check the selected folder level, whether the account can list it and whether the audio exists on the server. Adjust the backed-up sample once and preview again.</p>
+
+<p>If the displayed title comes from the folder name and differs from your expectation, inspect the current folder structure and server listing first; do not assume the app fetches metadata online. If the two segments appear as different books, check that both really are in the same book subfolder. Source code is a development clue, not a guarantee about merging every complex folder structure. Preserve the original directory arrangement before editing your test copy so it can be restored.</p>
+
+<h2 id="check-chapter-order-and-resume">Check chapter order and resume</h2>
+
+<p>After adding, open the test book online and listen to the start of the first segment. Switch to the next chapter and confirm you hear the second segment. Compare the displayed order with the file sequence you recorded. The source&#8217;s filename sorting is an implementation clue; decide what actually happened from this playback test. If the order is wrong, organise clear numeric filenames in your test copy on the server and refresh or preview again as the app allows. Do not bulk-rename the only originals.</p>
+
+<p>Pause, exit and reopen the same book; check the chapter and approximate time. If the server address changes, a connection fails or permissions change, first check that the correct source is still reachable. Progress can depend on app and network state; do not attribute one failure to damaged audio. The release notes support resume, but results across different devices require separate checks.</p>
+
+<h2 id="test-offline-access-and-safe-removal">Test offline access and safe removal</h2>
+
+<p>If the server permits downloads, use the available control to download the whole book, wait for completion, temporarily disconnect the network and play the same sample, then restore connectivity. Folder preview, online playback and offline download are three different results: a visible cover or successful stream does not prove the offline copy is complete. If a download fails, check account permissions, free device space and the server connection before considering any broader library changes.</p>
+
+<p>Before removing a source, check whether you still need its downloads on this device. The development source&#8217;s removal prompt says the library&#8217;s downloads on that device are also removed; follow the actual prompt. Retain server originals and backups before removing an app source, and do not treat removal as an instruction to delete server files.</p>
+
+<p>Continue with <a href="/en/guides/nasbook-webdav-library/">a WebDAV library in Book Isle</a> and <a href="/en/guides/nasbook-audiobook-reading/">audiobook reading</a>. Sources: <a href="https://apps.apple.com/cn/app/id6766198898">Book Isle on the App Store</a> and <a href="https://www.rfc-editor.org/rfc/rfc4918">RFC 4918: WebDAV</a>. Button and scan details are based only on local development source; equivalence to the distributed binary was not verified.</p>
+{% endraw %}

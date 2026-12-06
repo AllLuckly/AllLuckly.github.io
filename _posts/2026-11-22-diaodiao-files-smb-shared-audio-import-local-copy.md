@@ -6,13 +6,16 @@ title: 调调导入共享音频：系统文件连接 SMB 后核本机副本
 description: 区分文件共享登录、本机复制和调调本地库导入。
 permalink: /guides/diaodiao-files-smb-shared-audio-import-local-copy/
 date: '2026-11-22 00:00:00 +08:00'
-modified: '2026-11-22 00:00:00 +08:00'
+modified: '2026-12-04 00:00:00 +08:00'
 category: 教程
 level: 进阶
 series_order: 77
 topic: 系统文件共享与本地导入
 reading_time: 10
 ---
+
+**版本更新（2026-12-04）：** 调调 1.0.7 公开发行说明已列出原生 SMB 共享连接。本文保留 2026 年 11 月通过系统文件导入的步骤；此方法本身仍不能证明原生连接已成功。另见[调调直连 SMB 教程](/guides/diaodiao-smb-direct-share-playback-verification/)。
+
 
 家里电脑或 NAS 上有一首自己获准使用的录音时，可以先用 iPhone 的“文件”连接已授权共享，再尝试将可读音频导入调调。这里的 SMB 文件共享由系统“文件”处理，不能因此宣称调调的音乐服务器入口原生支持 SMB，也不能把共享登录与调调账号混为一谈。本课只处理一首小文件，保留原件与已有曲库。
 
